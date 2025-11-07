@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>الحِفَاظُ عَلَى صِحَّةِ الجِسْمِ — Menjaga Kesehatan Tubuh</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Amiri&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#ebf8ff; --card:#ffffff; --accent:#3b82f6; --accent-hover:#2563eb; --muted:#64748b; --text:#0f172a;
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box;transition:all .25s ease}
+    body{font-family:Poppins,Arial,Helvetica,sans-serif;background:var(--bg);margin:0;color:var(--text)}
+    .wrap{max-width:var(--maxw);margin:32px auto;padding:20px}
+    header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+    h1{font-size:22px;margin:0;color:var(--accent)}
+    .meta{color:var(--muted);font-size:14px}
+
+    .slide{background:var(--card);border-radius:16px;padding:28px;margin-top:20px;box-shadow:0 8px 20px rgba(15,23,42,0.1)}
+    .controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    button{background:var(--accent);color:white;border:0;padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:600;font-size:14px}
+    button:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 4px 10px rgba(59,130,246,0.3)}
+    button.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+    button.ghost:hover{background:var(--accent);color:#fff}
+
+    .columns{display:grid;grid-template-columns:1fr 320px;gap:20px}
+    .content{min-height:360px}
+    aside{background:#fff;border-radius:12px;padding:16px;align-self:start;box-shadow:0 4px 10px rgba(0,0,0,0.05)}
+
+    .arabic{font-family:Amiri, serif;font-size:26px;direction:rtl;text-align:right;line-height:1.7;margin-top:12px;color:#111827}
+    .translit{font-style:italic;color:var(--muted);margin-top:10px}
+    .translation{margin-top:10px;color:#111827;font-size:15px;white-space:pre-line}
+
+    .nav-dots{display:flex;gap:8px;margin-top:18px;justify-content:center}
+    .dot{width:12px;height:12px;border-radius:50%;background:#d1d5db;cursor:pointer}
+    .dot.active{background:var(--accent)}
+    .dot:hover{transform:scale(1.2)}
+
+    .notes{background:#eff6ff;padding:12px;border-radius:10px;font-size:14px;color:var(--text)}
+
+    @media (max-width:900px){
+      .columns{grid-template-columns:1fr}
+      aside{order:2;margin-top:16px}
+      h1{font-size:20px}
+      .arabic{font-size:22px}
+    }
+    @media (max-width:600px){
+      .wrap{padding:14px}
+      button{font-size:13px;padding:8px 12px}
+      .controls{justify-content:center}
+      .slide{padding:20px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>الحِفَاظُ عَلَى صِحَّةِ الجِسْمِ</h1>
+        <div class="meta">Al-Ḥifāẓu ‘alā Ṣiḥḥati al-Jism — Menjaga Kesehatan Tubuh</div>
+      </div>
+      <div class="controls">
+        <button id="prev">◀ Prev</button>
+        <button id="next">Next ▶</button>
+        <button id="toggleTranslit" class="ghost">Transliterasi</button>
+        <button id="toggleTranslation" class="ghost">Terjemahan</button>
+        <button id="startPresent">Layar Penuh</button>
+      </div>
+    </header>
+
+    <main class="slide">
+      <div class="columns">
+        <section class="content" id="slidesContainer"></section>
+
+        <aside>
+          <strong>Ringkasan</strong>
+          <p class="meta">Navigasi: gunakan tombol Next / Prev atau panah keyboard.</p>
+          <div style="margin-top:12px">
+            <div style="font-weight:600">Daftar Isi</div>
+            <ol style="padding-left:18px;line-height:1.8">
+              <li>Judul</li>
+              <li>Pendahuluan</li>
+              <li>Poin Utama</li>
+              <li>Kesimpulan</li>
+            </ol>
+          </div>
+          <div style="margin-top:12px">
+            <div style="font-weight:600">Speaker Notes</div>
+            <div class="notes" id="speakerNotes">Catatan akan muncul di sini.</div>
+          </div>
+        </aside>
+      </div>
+      <div class="nav-dots" id="navDots"></div>
+    </main>
+  </div>
+
+  <script>
+    const slidesData = [
+      { title:"العنوان (Judul)", arabic:"الحِفَاظُ عَلَى صِحَّةِ الجِسْمِ", translit:"Al-Ḥifāẓu ‘alā Ṣiḥḥati al-Jism", translation:"Menjaga Kesehatan Tubuh" },
+      { title:"المُقَدِّمَة (Pendahuluan)", arabic:"الصِّحَّةُ هِيَ نِعْمَةٌ كَبِيرَةٌ مِنَ اللهِ عَلَى الإِنسَانِ، وَعَلَى كُلِّ شَخْصٍ أَنْ يَعْمَلَ جَاهِدًا لِلحِفَاظِ عَلَيْهَا.", translit:"Ash-Ṣiḥḥatu hiya ni‘mah kabīrah mina Allāhi ‘alā al-insān, wa ‘alā kulli shakhsin an ya‘mala jāhidan lil-ḥifāẓ ‘alayhā.", translation:"Kesehatan adalah nikmat besar dari Allah bagi manusia, dan setiap orang harus berusaha menjaga nikmat tersebut." },
+      { title:"التغذِيَةُ الصِّحِّيَّة (Makan Sehat)", arabic:"النِّظَامُ الغِذَائِيُّ الصِّحِّيُّ مُهِمٌّ لِصِحَّةِ الإِنسَانِ، وَيَحْمِي الجِسْمَ مِنَ الأَمْرَاضِ.\nالدَّلِيلُ: وَكُلُوا وَاشْرَبُوا وَلَا تُسْرِفُوا (الأعراف:٣١)", translit:"An-niẓāmu al-ġiḏā’ī aṣ-ṣiḥḥī muhimmun li-ṣiḥḥati al-insān, wa yaḥmī al-jisma mina al-amrāḍ. Dalīl: Wa kulū wasyrabū walā tusrifū (QS. Al-A‘rāf: 31)", translation:"Makanan sehat penting untuk kesehatan manusia dan melindungi tubuh dari penyakit.\nDalil: 'Dan makanlah dan minumlah, tetapi jangan berlebihan.' (QS. Al-A‘rāf: 31)" },
+      { title:"المُمَارَسَةُ الرِّيَاضِيَّة (Olahraga)", arabic:"مُمَارَسَةُ الرِّيَاضَةِ تُجَعِلُ الجِسْمَ صِحِّيًّا وَقَوِيًّا.\nالدَّلِيلُ: المؤمن القوي خير وأحب إلى الله من المؤمن الضعيف (رواه مسلم)", translit:"Mumārasatu ar-riyāḍati tuj‘alu al-jism ṣiḥḥiyyan wa qawiyyan. Dalīl: Al-mu’min al-qawiyyu khayrun wa aḥabbu ilā Allāhi min al-mu’min ad-da‘īf (HR. Muslim)", translation:"Berolahraga membuat tubuh sehat dan kuat.\nDalil: 'Mukmin yang kuat lebih baik dan dicintai Allah daripada mukmin yang lemah.' (HR. Muslim)" },
+      { title:"النَّظَافَةُ (Kebersihan)", arabic:"النَّظَافَةُ مِنَ الإِيمَانِ، وَتُحَافِظُ عَلَى الصِّحَّةِ وَتُجَعِلُ الإِنسَانَ مَرِيحًا.\nالدَّلِيلُ: النَّظَافَةُ مِنَ الإِيمَانِ (رواه مسلم)", translit:"An-naẓāfah min al-īmān, wa tuḥāfiẓu ‘alā aṣ-ṣiḥḥah wa taj‘alu al-insān marīḥan.", translation:"Kebersihan sebagian dari iman, menjaga kesehatan, dan membuat manusia nyaman." },
+      { title:"النَّوْمُ الكَافِي (Tidur Cukup)", arabic:"النَّوْمُ الْكَافِي يُحَافِظُ عَلَى الصِّحَّةِ النَّفْسِيَّةِ وَالْجَسَدِيَّةِ.\nالدَّلِيلُ: اللَّهُمَّ إِنِّي أَسْلَمْتُ نَفْسِي إِلَيْكَ (رواه البخاري ومسلم)", translit:"An-nawmu al-kāfī yuḥāfiẓu ‘alā aṣ-ṣiḥḥati an-nafsiyyah wa al-jismiyyah. Dalīl: Allāhumma innī aslamtu nafsī ilayk (HR. Bukhari & Muslim)", translation:"Tidur cukup menjaga kesehatan mental dan fisik.\nDalil: Nabi ﷺ berdoa sebelum tidur, menyerahkan diri kepada Allah." },
+      { title:"الخِتَام (Kesimpulan)", arabic:"الحِفَاظُ عَلَى الصِّحَّةِ وَالرِّعَايَةُ لِلجِسْمِ وَالنَّفْسِ فَرْضٌ عَلَى الإِنسَانِ، وَهُوَ سَبِيلٌ لِعِبَادَةِ اللهِ.", translit:"Al-Ḥifāẓu ‘alā aṣ-ṣiḥḥah wa ar-ri‘āyah lil-jism wa an-nafs farḍun ‘alā al-insān, wa huwa sabīlun li-‘ibādat Allāh.", translation:"Menjaga kesehatan tubuh dan jiwa adalah kewajiban bagi manusia, dan merupakan jalan untuk beribadah kepada Allah." }
+    ];
+
+    const c=document.getElementById('slidesContainer'),dots=document.getElementById('navDots');
+    let showTranslit=true,showTranslation=true,current=0;
+
+    function render(){
+      c.innerHTML='';dots.innerHTML='';
+      slidesData.forEach((s,i)=>{
+        const sec=document.createElement('section');
+        sec.className='slideItem';
+        sec.style.display=i===current?'block':'none';
+        sec.innerHTML=`<h2 style="font-size:18px;margin-bottom:6px">${s.title}</h2>
+          <div class="arabic">${s.arabic}</div>
+          <div class="translit" data-i>${s.translit}</div>
+          <div class="translation" data-t>${s.translation}</div>`;
+        c.appendChild(sec);
+        const d=document.createElement('div');
+        d.className='dot'+(i===current?' active':'');
+        d.addEventListener('click',()=>{current=i;update();});
+        dots.appendChild(d);
+      });
+      update();
+    }
+
+    function update(){
+      document.querySelectorAll('[data-i]').forEach(e=>e.style.display=showTranslit?'block':'none');
+      document.querySelectorAll('[data-t]').forEach(e=>e.style.display=showTranslation?'block':'none');
+      document.querySelectorAll('.slideItem').forEach((e,i)=>e.style.display=i===current?'block':'none');
+      document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===current));
+      document.getElementById('speakerNotes').textContent=`Slide ${current+1}: ${slidesData[current].title}`;
+    }
+
+    document.getElementById('prev').onclick=()=>{current=Math.max(0,current-1);update();};
+    document.getElementById('next').onclick=()=>{current=Math.min(slidesData.length-1,current+1);update();};
+    document.getElementById('toggleTranslit').onclick=()=>{showTranslit=!showTranslit;update();};
+    document.getElementById('toggleTranslation').onclick=()=>{showTranslation=!showTranslation;update();};
+    document.getElementById('startPresent').onclick=async()=>{const el=document.documentElement;if(!document.fullscreenElement){await el.requestFullscreen();}else{document.exitFullscreen();}};
+    document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')document.getElementById('next').click();if(e.key==='ArrowLeft')document.getElementById('prev').click();if(e.key==='f')document.getElementById('startPresent').click();});
+
+    render();
+  </script>
+</body>
+</html>
